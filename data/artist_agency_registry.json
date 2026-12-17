@@ -1,0 +1,561 @@
+{
+ "verifiedOn": "2026-10-22",
+ "source": "Wikipedia agency pages fetched 2026-10-22",
+ "note": "fallback only; never block on missing entry; excluded: entries with unclear status (NewJeans, Apink, The Boyz, ASTRO, Golden Child, etc.)",
+ "count": 79,
+ "entries": [
+  {
+   "ko": "동방신기",
+   "en": "TVXQ",
+   "ja": "東方神起",
+   "agencyKo": "SM엔터테인먼트",
+   "agencyEn": "SM Entertainment"
+  },
+  {
+   "ko": "슈퍼주니어",
+   "en": "Super Junior",
+   "ja": "SUPER JUNIOR",
+   "agencyKo": "SM엔터테인먼트",
+   "agencyEn": "SM Entertainment"
+  },
+  {
+   "ko": "소녀시대",
+   "en": "Girls' Generation",
+   "ja": "少女時代",
+   "agencyKo": "SM엔터테인먼트",
+   "agencyEn": "SM Entertainment"
+  },
+  {
+   "ko": "샤이니",
+   "en": "SHINee",
+   "ja": "SHINee",
+   "agencyKo": "SM엔터테인먼트",
+   "agencyEn": "SM Entertainment"
+  },
+  {
+   "ko": "엑소",
+   "en": "EXO",
+   "ja": "EXO",
+   "agencyKo": "SM엔터테인먼트",
+   "agencyEn": "SM Entertainment"
+  },
+  {
+   "ko": "레드벨벳",
+   "en": "Red Velvet",
+   "ja": "Red Velvet",
+   "agencyKo": "SM엔터테인먼트",
+   "agencyEn": "SM Entertainment"
+  },
+  {
+   "ko": "NCT",
+   "en": "NCT",
+   "ja": "NCT",
+   "agencyKo": "SM엔터테인먼트",
+   "agencyEn": "SM Entertainment"
+  },
+  {
+   "ko": "에스파",
+   "en": "aespa",
+   "ja": "aespa",
+   "agencyKo": "SM엔터테인먼트",
+   "agencyEn": "SM Entertainment"
+  },
+  {
+   "ko": "라이즈",
+   "en": "RIIZE",
+   "ja": "RIIZE",
+   "agencyKo": "SM엔터테인먼트",
+   "agencyEn": "SM Entertainment"
+  },
+  {
+   "ko": "나이비스",
+   "en": "NAEVIS",
+   "ja": "NAEVIS",
+   "agencyKo": "SM엔터테인먼트",
+   "agencyEn": "SM Entertainment"
+  },
+  {
+   "ko": "하츠투하츠",
+   "en": "Hearts2Hearts",
+   "ja": "Hearts2Hearts",
+   "agencyKo": "SM엔터테인먼트",
+   "agencyEn": "SM Entertainment"
+  },
+  {
+   "ko": "강타",
+   "en": "Kangta",
+   "ja": "カンタ",
+   "agencyKo": "SM엔터테인먼트",
+   "agencyEn": "SM Entertainment"
+  },
+  {
+   "ko": "트와이스",
+   "en": "TWICE",
+   "ja": "TWICE",
+   "agencyKo": "JYP엔터테인먼트",
+   "agencyEn": "JYP Entertainment"
+  },
+  {
+   "ko": "스트레이 키즈",
+   "en": "Stray Kids",
+   "ja": "Stray Kids",
+   "agencyKo": "JYP엔터테인먼트",
+   "agencyEn": "JYP Entertainment"
+  },
+  {
+   "ko": "있지",
+   "en": "ITZY",
+   "ja": "ITZY",
+   "agencyKo": "JYP엔터테인먼트",
+   "agencyEn": "JYP Entertainment"
+  },
+  {
+   "ko": "니쥬",
+   "en": "NiziU",
+   "ja": "NiziU",
+   "agencyKo": "JYP엔터테인먼트",
+   "agencyEn": "JYP Entertainment"
+  },
+  {
+   "ko": "엔믹스",
+   "en": "NMIXX",
+   "ja": "NMIXX",
+   "agencyKo": "JYP엔터테인먼트",
+   "agencyEn": "JYP Entertainment"
+  },
+  {
+   "ko": "넥스지",
+   "en": "NEXZ",
+   "ja": "NEXZ",
+   "agencyKo": "JYP엔터테인먼트",
+   "agencyEn": "JYP Entertainment"
+  },
+  {
+   "ko": "킥플립",
+   "en": "KickFlip",
+   "ja": "KickFlip",
+   "agencyKo": "JYP엔터테인먼트",
+   "agencyEn": "JYP Entertainment"
+  },
+  {
+   "ko": "데이식스",
+   "en": "DAY6",
+   "ja": "DAY6",
+   "agencyKo": "JYP엔터테인먼트",
+   "agencyEn": "JYP Entertainment"
+  },
+  {
+   "ko": "엑스디너리 히어로즈",
+   "en": "Xdinary Heroes",
+   "ja": "Xdinary Heroes",
+   "agencyKo": "JYP엔터테인먼트",
+   "agencyEn": "JYP Entertainment"
+  },
+  {
+   "ko": "투피엠",
+   "en": "2PM",
+   "ja": "2PM",
+   "agencyKo": "JYP엔터테인먼트",
+   "agencyEn": "JYP Entertainment"
+  },
+  {
+   "ko": "박진영",
+   "en": "J.Y. Park",
+   "ja": "パク・ジニョン",
+   "agencyKo": "JYP엔터테인먼트",
+   "agencyEn": "JYP Entertainment"
+  },
+  {
+   "ko": "빅뱅",
+   "en": "BIGBANG",
+   "ja": "BIGBANG",
+   "agencyKo": "YG엔터테인먼트",
+   "agencyEn": "YG Entertainment"
+  },
+  {
+   "ko": "투애니원",
+   "en": "2NE1",
+   "ja": "2NE1",
+   "agencyKo": "YG엔터테인먼트",
+   "agencyEn": "YG Entertainment"
+  },
+  {
+   "ko": "위너",
+   "en": "WINNER",
+   "ja": "WINNER",
+   "agencyKo": "YG엔터테인먼트",
+   "agencyEn": "YG Entertainment"
+  },
+  {
+   "ko": "블랙핑크",
+   "en": "BLACKPINK",
+   "ja": "BLACKPINK",
+   "agencyKo": "YG엔터테인먼트",
+   "agencyEn": "YG Entertainment"
+  },
+  {
+   "ko": "트레저",
+   "en": "TREASURE",
+   "ja": "TREASURE",
+   "agencyKo": "YG엔터테인먼트",
+   "agencyEn": "YG Entertainment"
+  },
+  {
+   "ko": "베이비몬스터",
+   "en": "BABYMONSTER",
+   "ja": "BABYMONSTER",
+   "agencyKo": "YG엔터테인먼트",
+   "agencyEn": "YG Entertainment"
+  },
+  {
+   "ko": "은지원",
+   "en": "Eun Ji-won",
+   "ja": "ウン・ジウォン",
+   "agencyKo": "YG엔터테인먼트",
+   "agencyEn": "YG Entertainment"
+  },
+  {
+   "ko": "방탄소년단",
+   "en": "BTS",
+   "ja": "BTS",
+   "agencyKo": "빅히트 뮤직",
+   "agencyEn": "BIGHIT MUSIC"
+  },
+  {
+   "ko": "BTS",
+   "en": "BTS",
+   "ja": "BTS",
+   "agencyKo": "빅히트 뮤직",
+   "agencyEn": "BIGHIT MUSIC"
+  },
+  {
+   "ko": "투모로우바이투게더",
+   "en": "TOMORROW X TOGETHER",
+   "ja": "TOMORROW X TOGETHER",
+   "agencyKo": "빅히트 뮤직",
+   "agencyEn": "BIGHIT MUSIC"
+  },
+  {
+   "ko": "TXT",
+   "en": "TOMORROW X TOGETHER",
+   "ja": "TOMORROW X TOGETHER",
+   "agencyKo": "빅히트 뮤직",
+   "agencyEn": "BIGHIT MUSIC"
+  },
+  {
+   "ko": "엔하이픈",
+   "en": "ENHYPEN",
+   "ja": "ENHYPEN",
+   "agencyKo": "빌리프랩",
+   "agencyEn": "BELIFT LAB"
+  },
+  {
+   "ko": "아일릿",
+   "en": "ILLIT",
+   "ja": "ILLIT",
+   "agencyKo": "빌리프랩",
+   "agencyEn": "BELIFT LAB"
+  },
+  {
+   "ko": "세븐틴",
+   "en": "SEVENTEEN",
+   "ja": "SEVENTEEN",
+   "agencyKo": "플레디스엔터테인먼트",
+   "agencyEn": "PLEDIS Entertainment"
+  },
+  {
+   "ko": "투어스",
+   "en": "TWS",
+   "ja": "TWS",
+   "agencyKo": "플레디스엔터테인먼트",
+   "agencyEn": "PLEDIS Entertainment"
+  },
+  {
+   "ko": "황민현",
+   "en": "Hwang Min-hyun",
+   "ja": "ファン・ミンヒョン",
+   "agencyKo": "플레디스엔터테인먼트",
+   "agencyEn": "PLEDIS Entertainment"
+  },
+  {
+   "ko": "르세라핌",
+   "en": "LE SSERAFIM",
+   "ja": "LE SSERAFIM",
+   "agencyKo": "쏘스뮤직",
+   "agencyEn": "SOURCE MUSIC"
+  },
+  {
+   "ko": "몬스타엑스",
+   "en": "MONSTA X",
+   "ja": "MONSTA X",
+   "agencyKo": "스타쉽엔터테인먼트",
+   "agencyEn": "Starship Entertainment"
+  },
+  {
+   "ko": "우주소녀",
+   "en": "WJSN",
+   "ja": "宇宙少女",
+   "agencyKo": "스타쉽엔터테인먼트",
+   "agencyEn": "Starship Entertainment"
+  },
+  {
+   "ko": "크래비티",
+   "en": "CRAVITY",
+   "ja": "CRAVITY",
+   "agencyKo": "스타쉽엔터테인먼트",
+   "agencyEn": "Starship Entertainment"
+  },
+  {
+   "ko": "아이브",
+   "en": "IVE",
+   "ja": "IVE",
+   "agencyKo": "스타쉽엔터테인먼트",
+   "agencyEn": "Starship Entertainment"
+  },
+  {
+   "ko": "키키",
+   "en": "KiiiKiii",
+   "ja": "KiiiKiii",
+   "agencyKo": "스타쉽엔터테인먼트",
+   "agencyEn": "Starship Entertainment"
+  },
+  {
+   "ko": "케이윌",
+   "en": "K.Will",
+   "ja": "ケイウィル",
+   "agencyKo": "스타쉽엔터테인먼트",
+   "agencyEn": "Starship Entertainment"
+  },
+  {
+   "ko": "펜타곤",
+   "en": "PENTAGON",
+   "ja": "PENTAGON",
+   "agencyKo": "큐브엔터테인먼트",
+   "agencyEn": "Cube Entertainment"
+  },
+  {
+   "ko": "(여자)아이들",
+   "en": "(G)I-DLE",
+   "ja": "(G)I-DLE",
+   "agencyKo": "큐브엔터테인먼트",
+   "agencyEn": "Cube Entertainment"
+  },
+  {
+   "ko": "아이들",
+   "en": "(G)I-DLE",
+   "ja": "(G)I-DLE",
+   "agencyKo": "큐브엔터테인먼트",
+   "agencyEn": "Cube Entertainment"
+  },
+  {
+   "ko": "라이트썸",
+   "en": "LIGHTSUM",
+   "ja": "LIGHTSUM",
+   "agencyKo": "큐브엔터테인먼트",
+   "agencyEn": "Cube Entertainment"
+  },
+  {
+   "ko": "나우즈",
+   "en": "NOWZ",
+   "ja": "NOWZ",
+   "agencyKo": "큐브엔터테인먼트",
+   "agencyEn": "Cube Entertainment"
+  },
+  {
+   "ko": "케플러",
+   "en": "Kep1er",
+   "ja": "Kep1er",
+   "agencyKo": "웨이크원",
+   "agencyEn": "WAKEONE"
+  },
+  {
+   "ko": "제로베이스원",
+   "en": "ZEROBASEONE",
+   "ja": "ZEROBASEONE",
+   "agencyKo": "웨이크원",
+   "agencyEn": "WAKEONE"
+  },
+  {
+   "ko": "제베원",
+   "en": "ZEROBASEONE",
+   "ja": "ZEROBASEONE",
+   "agencyKo": "웨이크원",
+   "agencyEn": "WAKEONE"
+  },
+  {
+   "ko": "김필",
+   "en": "Kim Feel",
+   "ja": "キム・ピル",
+   "agencyKo": "웨이크원",
+   "agencyEn": "WAKEONE"
+  },
+  {
+   "ko": "하현상",
+   "en": "Ha Hyun-sang",
+   "ja": "ハ・ヒョンサン",
+   "agencyKo": "웨이크원",
+   "agencyEn": "WAKEONE"
+  },
+  {
+   "ko": "조유리",
+   "en": "Jo Yu-ri",
+   "ja": "チョ・ユリ",
+   "agencyKo": "웨이크원",
+   "agencyEn": "WAKEONE"
+  },
+  {
+   "ko": "마마무",
+   "en": "MAMAMOO",
+   "ja": "MAMAMOO",
+   "agencyKo": "RBW",
+   "agencyEn": "RBW"
+  },
+  {
+   "ko": "카드",
+   "en": "KARD",
+   "ja": "KARD",
+   "agencyKo": "RBW",
+   "agencyEn": "RBW"
+  },
+  {
+   "ko": "원위",
+   "en": "ONEWE",
+   "ja": "ONEWE",
+   "agencyKo": "RBW",
+   "agencyEn": "RBW"
+  },
+  {
+   "ko": "원어스",
+   "en": "ONEUS",
+   "ja": "ONEUS",
+   "agencyKo": "RBW",
+   "agencyEn": "RBW"
+  },
+  {
+   "ko": "퍼플키스",
+   "en": "PURPLE KISS",
+   "ja": "PURPLE KISS",
+   "agencyKo": "RBW",
+   "agencyEn": "RBW"
+  },
+  {
+   "ko": "영파씨",
+   "en": "YOUNG POSSE",
+   "ja": "YOUNG POSSE",
+   "agencyKo": "RBW",
+   "agencyEn": "RBW"
+  },
+  {
+   "ko": "FT아일랜드",
+   "en": "FTISLAND",
+   "ja": "FTISLAND",
+   "agencyKo": "FNC엔터테인먼트",
+   "agencyEn": "FNC Entertainment"
+  },
+  {
+   "ko": "씨엔블루",
+   "en": "CNBLUE",
+   "ja": "CNBLUE",
+   "agencyKo": "FNC엔터테인먼트",
+   "agencyEn": "FNC Entertainment"
+  },
+  {
+   "ko": "엔플라잉",
+   "en": "N.Flying",
+   "ja": "N.Flying",
+   "agencyKo": "FNC엔터테인먼트",
+   "agencyEn": "FNC Entertainment"
+  },
+  {
+   "ko": "SF9",
+   "en": "SF9",
+   "ja": "SF9",
+   "agencyKo": "FNC엔터테인먼트",
+   "agencyEn": "FNC Entertainment"
+  },
+  {
+   "ko": "피원하모니",
+   "en": "P1Harmony",
+   "ja": "P1Harmony",
+   "agencyKo": "FNC엔터테인먼트",
+   "agencyEn": "FNC Entertainment"
+  },
+  {
+   "ko": "앰퍼샌드원",
+   "en": "AMPERS&ONE",
+   "ja": "AMPERS&ONE",
+   "agencyKo": "FNC엔터테인먼트",
+   "agencyEn": "FNC Entertainment"
+  },
+  {
+   "ko": "에이티즈",
+   "en": "ATEEZ",
+   "ja": "ATEEZ",
+   "agencyKo": "KQ엔터테인먼트",
+   "agencyEn": "KQ Entertainment"
+  },
+  {
+   "ko": "싸이커스",
+   "en": "xikers",
+   "ja": "xikers",
+   "agencyKo": "KQ엔터테인먼트",
+   "agencyEn": "KQ Entertainment"
+  },
+  {
+   "ko": "빅스",
+   "en": "VIXX",
+   "ja": "VIXX",
+   "agencyKo": "젤리피쉬엔터테인먼트",
+   "agencyEn": "Jellyfish Entertainment"
+  },
+  {
+   "ko": "베리베리",
+   "en": "VERIVERY",
+   "ja": "VERIVERY",
+   "agencyKo": "젤리피쉬엔터테인먼트",
+   "agencyEn": "Jellyfish Entertainment"
+  },
+  {
+   "ko": "이븐",
+   "en": "EVNNE",
+   "ja": "EVNNE",
+   "agencyKo": "젤리피쉬엔터테인먼트",
+   "agencyEn": "Jellyfish Entertainment"
+  },
+  {
+   "ko": "임슬옹",
+   "en": "Lim Seul-ong",
+   "ja": "イム・スロン",
+   "agencyKo": "젤리피쉬엔터테인먼트",
+   "agencyEn": "Jellyfish Entertainment"
+  },
+  {
+   "ko": "미야오",
+   "en": "MEOVV",
+   "ja": "MEOVV",
+   "agencyKo": "더블랙레이블",
+   "agencyEn": "THE BLACK LABEL"
+  },
+  {
+   "ko": "전소미",
+   "en": "Jeon Somi",
+   "ja": "チョン・ソミ",
+   "agencyKo": "더블랙레이블",
+   "agencyEn": "THE BLACK LABEL"
+  },
+  {
+   "ko": "박보검",
+   "en": "Park Bo-gum",
+   "ja": "パク・ボゴム",
+   "agencyKo": "더블랙레이블",
+   "agencyEn": "THE BLACK LABEL"
+  },
+  {
+   "ko": "스테이씨",
+   "en": "STAYC",
+   "ja": "STAYC",
+   "agencyKo": "하이업엔터테인먼트",
+   "agencyEn": "High Up Entertainment"
+  }
+ ]
+}
