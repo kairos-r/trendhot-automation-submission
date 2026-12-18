@@ -1,4 +1,14 @@
-"""Build complete import files from the three latest operator exports. Never call APIs."""
+"""
+build_workflow_package.py - 전체 워크플로우 패키징 스크립트
+
+[개요]
+Workflow A, B, M의 최종 JSON 파일들을 하나의 n8n 임포트 패키지로 묶습니다.
+운영자가 n8n에 한 번에 가져올 수 있는 형태로 출력합니다.
+
+[원칙] API를 호출하지 않으며, 로컬 파일만 조합합니다.
+
+Build complete import files from the three latest operator exports. Never call APIs.
+"""
 from pathlib import Path
 import copy, hashlib, json, re, uuid, zipfile
 

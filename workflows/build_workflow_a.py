@@ -1,11 +1,56 @@
+#!/usr/bin/env python3
+"""
+build_workflow_a.py - Workflow A 빌드 스크립트 (뉴스 수집 및 기사 작성)
+
+[개요]
+n8n Workflow A의 JSON을 프로그래밍 방식으로 수정하는 빌드 스크립트.
+기본 워크플로우(a.json)를 읽어 여러 단계의 패치를 적용하고 최종 A_v3.json을 생성합니다.
+
+[주요 기능]
+1. CP5 이미지 크레딧 자동 추출/검증 (캡션·figcaption·alt 텍스트에서 사진 출처 추출)
+2. CP4 팩트체크 품질 게이트 강화 (AI 생성 기사의 사실 검증)
+3. 기사 본문 구조 검증 (Quick Facts 형식 강제, 한영 대칭)
+4. 블로그 보이스 톤 설정 (25세 K-pop 팬 페르소나)
+5. SEO 최적화 (키워드 배치, 훅킹 타이틀)
+6. 금지 주제 필터링 (법적 분쟁·스캔들·광고성 기사 자동 제외)
+7. 시간대 변환 블록 (서울/도쿄/런던/뉴욕/LA)
+
+[패치 단계]
+- step1a~1e: 이미지 크레딧, 팩트체크, 해시태그, 최소 글자 수
+- step2: 블로그 보이스 톤, 본문 길이 기준, 시간대 블록
+- step3: 페르소나, 반복 금지, 내부 링크, 본문 해시태그
+- step4: Quick Facts 구조, 한영 대칭, 훅킹 타이틀
+- step5: 영문 크레딧 한글→로마자 변환, 팬 보이스 최종 조정
+
+[입력] a.json (기본 워크플로우)
+[출력] A_v3.json (패치 완료 워크플로우)
+"""
 import json,re,copy,uuid
+
+# ============================================================
+# 초기화: 기본 워크플로우 로드 및 노드/연결 맵 구성
+# ============================================================
 d=json.load(open('a.json')); N={x['name']:x for x in d['nodes']}; C=d['connections']
+
+# 이미지 크레딧 추출 모듈 로드 (imageCredit.js)
 ic=open('/home/claude/trendhot-automation/workflows/workflow-a/V3.0.0-image-credit/imageCredit.js').read()
-ic=ic.split("if (typeof module")[0]
+ic=ic.split("if (typeof module")[0]  # Node.js 모듈 내보내기 부분 제거
+
+# 아티스트-소속사 레지스트리 로드 (한글 이름 → 영문 소속사 매핑용)
 reg=json.load(open('/home/claude/trendhot-automation/data/artist_agency_registry.json'))['entries']
+# 한글 아티스트명을 키로 하는 레지스트리 맵 생성
 regmap={}
 for e in reg:
     regmap[e['ko']]=e
+
+# ============================================================
+# CP5: 이미지 크레딧 자동 판정 로직 (n8n Code 노드에 삽입될 JavaScript)
+# - resolve() 함수: 여러 출처(캡션, figcaption, alt, 본문, 레지스트리)에서
+#   사진 출처를 순차적으로 탐색
+# - 통신사 사진(연합뉴스, Getty 등)은 저작권 문제로 자동 차단
+# - 광고/배너 이미지도 자동 차단
+# - 최종 판정: AUTO_USE(자동 사용) 또는 STOP_NO_PHOTO(중단)
+# ============================================================
 gate = ic + "\nconst REG="+json.dumps({k:{'a':v['agencyKo'],'e':v['agencyEn'],'en':v['en'],'ja':v['ja']} for k,v in regmap.items()},ensure_ascii=False)+";\n" + r'''
 const j=$input.first().json||{};
 const ev=j.candidateEvidence?.image||{};
@@ -58,7 +103,11 @@ return [{json:{
 '''
 N['CP5_FinalImageDecision']['parameters']['jsCode']=gate
 
-# stop path
+# ============================================================
+# CP5 중단 경로: 사진 문제 발생 시 Telegram으로 알림 후 워크플로우 중단
+# - 사진 후보 없음, 출처 미확인, 광고/배너 의심 등의 사유로 중단
+# - 관리자에게 Telegram 메시지로 사유를 전달
+# ============================================================
 stopmsg = r'''
 const j=$input.first().json||{};
 const title=String($('Code_응답파싱').first().json.korTitle||'').slice(0,60);
@@ -77,7 +126,7 @@ d['nodes'].append(node('CP5_StopNotice','n8n-nodes-base.telegram',{'chatId':'<AD
 d['nodes'].append(node('CP5_StopAndError','n8n-nodes-base.stopAndError',{'errorMessage':"={{ 'CP5_STOP_NO_PHOTO: ' + ($('CP5_BuildStopMsg').first().json.humanReviewReason || 'unknown') }}"},[base[0]+820,base[1]+300],1))
 C['CP5_BuildStopMsg']={'main':[[{'node':'CP5_StopNotice','type':'main','index':0}]]}
 C['CP5_StopNotice']={'main':[[{'node':'CP5_StopAndError','type':'main','index':0}]]}
-# rewire
+# 노드 연결 재배선: 이미지 판정 결과에 따라 중단/계속 분기
 C['CP5_HasCandidate']['main'][0]=[{'node':'CP5_FinalImageDecision','type':'main','index':0}]
 C['CP5_AutoUseRoute']['main'][1]=[{'node':'CP5_BuildStopMsg','type':'main','index':0}]
 C['CP5_PostUploadSanityRoute']['main'][1]=[{'node':'CP5_BuildStopMsg','type':'main','index':0}]
@@ -88,7 +137,7 @@ for k,v in C.items():
     for t,br in v.items():
         for b in br:
             b[:]=[e for e in b if e['node'] not in rm]
-# FinalContent: no invented credits
+# FinalContent 패치: 가짜 크레딧 생성 금지 (CP5에서 확정된 값만 사용)
 fc=N['Code_FinalContent']['parameters']['jsCode']
 a=fc.index('// === 사진 출처 안전 매핑 ===')
 b=fc.index('const escapeAttr')
@@ -96,7 +145,7 @@ fc=fc[:a]+'''// v3: 사진 출처는 CP5_FinalImageDecision에서 확정된 값�
 if (!finalAttrKR) { throw new Error('CP5_NO_PHOTO_CREDIT_AT_FINAL'); }
 '''+fc[b:]
 N['Code_FinalContent']['parameters']['jsCode']=fc
-# CP4 gate: no bypass; FAIL stops, REVIEW goes to Telegram with warning
+# CP4 품질 게이트 패치: 테스트 우회 제거, REVIEW 판정 시 Telegram 경고 추가
 g=N['CP4_QualityGate']['parameters']['jsCode']
 g=g.replace("draftTestBypass = policy.distributionLocked === true;","draftTestBypass = false; // v3: 테스트 우회 제거")
 g=g.replace("const qualityGatePassed = draftTestBypass || strictPass || softPass;","const reviewOk = verdict === 'REVIEW';\nconst qualityGatePassed = strictPass || softPass || reviewOk;")
@@ -108,7 +157,7 @@ N['CP7_BuildTelegramReview']['parameters']['jsCode']=t
 json.dump(d,open('A_v3.json','w'),ensure_ascii=False)
 print(len(d['nodes']),'nodes; gate in:',('qline' in t),('reviewOk' in g))
 
-# ---- step1b patches ----
+# ---- step1b: 해시태그 정규식 수정 및 영문 콘텐츠 품질 개선 ----
 d=json.load(open('A_v3.json')); N={x['name']:x for x in d['nodes']}
 fc=N['Code_FinalContent']['parameters']['jsCode']
 fc=fc.replace("/#[가-힣A-Za-z0-9_]+/g","/#[가-힣A-Za-z0-9_\\-]+/g")
@@ -122,7 +171,7 @@ N['Code_프롬프트생성']['parameters']['jsCode']=p
 json.dump(d,open('A_v3.json','w'),ensure_ascii=False)
 print('step1b ok')
 
-# ---- step1c patches ----
+# ---- step1c: 음악 활동 이벤트 필터 추가 (컴백·발매·공연·차트·시상만 대상) ----
 d=json.load(open('A_v3.json')); N={x['name']:x for x in d['nodes']}
 s=N['CP2_SelectCandidates']['parameters']['jsCode']
 k="  if(!manual && !['CORE_KPOP','IDOL_ADJACENT'].includes(contentDomain)) return null;\n"
@@ -142,7 +191,7 @@ N['Code_FinalContent']['parameters']['jsCode']=fc
 json.dump(d,open('A_v3.json','w'),ensure_ascii=False)
 print('step1c ok')
 
-# ---- step1d: unify 1000-char rule ----
+# ---- step1d: 한국어 본문 최소 1000자 규칙 통일 ----
 d=json.load(open('A_v3.json')); N={x['name']:x for x in d['nodes']}
 p=N['Code_프롬프트생성']['parameters']['jsCode']; o=p
 p=p.replace("NEVER below 850.","NEVER below 1000.")
@@ -165,7 +214,7 @@ N['Code_응답파싱']['parameters']['jsCode']=c
 json.dump(d,open('A_v3.json','w'),ensure_ascii=False)
 print('step1d ok')
 
-# ---- step1e: graceful stop when article stays below 1000 chars ----
+# ---- step1e: 본문이 1000자 미만일 때 우아하게 중단 (사실 날조 방지) ----
 d=json.load(open('A_v3.json')); N={x['name']:x for x in d['nodes']}; C=d['connections']
 N['Code_MergeExpanded']['onError']='continueErrorOutput'
 tooshort = r'''
@@ -184,7 +233,7 @@ N['CP5_StopAndError']['parameters']['errorMessage']="={{ 'STOP: ' + String($('CP
 json.dump(d,open('A_v3.json','w'),ensure_ascii=False)
 print('step1e ok')
 
-# ================= step2: blog brief floors + fan voice + time block =================
+# ================= step2: 블로그 보이스 톤 설정 + 본문 길이 기준 + 시간대 변환 블록 =================
 d=json.load(open('A_v3.json')); N={x['name']:x for x in d['nodes']}; C=d['connections']
 def rep(s,old,new,count=1):
     assert old in s, 'MISSING: '+old[:60]
@@ -305,7 +354,7 @@ N['Code_FinalContent']['parameters']['jsCode']=f
 json.dump(d,open('A_v3.json','w'),ensure_ascii=False)
 print('step2 ok')
 
-# ================= step3: persona voice, anti-meta/repetition, internal links, body hashtags =================
+# ================= step3: 페르소나 보이스 + 반복 방지 + 내부 링크 + 본문 해시태그 =================
 d=json.load(open('A_v3.json')); N={x['name']:x for x in d['nodes']}
 p=N['Code_프롬프트생성']['parameters']['jsCode']
 a=p.index('const editorialTone = `'); b=p.index('`;',a)+2
@@ -371,7 +420,7 @@ json.dump(d,open('A_v3.json','w'),ensure_ascii=False)
 print('step3 ok')
 
 
-# ================= step4: short paragraphs + Quick Facts, EN primary / KR mirror, hooking titles, no first person =================
+# ================= step4: Quick Facts 구조 강제 + 한영 대칭 + 훅킹 타이틀 + 1인칭 제거 =================
 d=json.load(open('A_v3.json')); N={x['name']:x for x in d['nodes']}; C=d['connections']
 def rep(s,old,new,count=1):
     assert old in s, 'MISSING: '+old[:70]
@@ -565,7 +614,7 @@ N['Code_ExpansionPrompt']['parameters']['jsCode']=e
 json.dump(d,open('A_v3.json','w'),ensure_ascii=False)
 print('step4 ok')
 
-# ---- step4b: small objective fixes (numeric hashtags, quoted titles, identical figures) ----
+# ---- step4b: 숫자 전용 해시태그 차단, 작품명 따옴표 필수, 한영 수치 일치 ----
 d=json.load(open('A_v3.json')); N={x['name']:x for x in d['nodes']}
 f=N['Code_FinalContent']['parameters']['jsCode']
 f=rep(f,"if(w.length<2) return;","if(w.length<2||/^\\d+$/.test(w)) return;")
@@ -580,7 +629,7 @@ N['Code_프롬프트생성']['parameters']['jsCode']=p
 json.dump(d,open('A_v3.json','w'),ensure_ascii=False)
 print('step4b ok')
 
-# ---- step4c: banned-topic filter (legal/scandal/promo) in auto mode ----
+# ---- step4c: 금지 주제 필터 (법적 분쟁/스캔들/광고성 기사 자동 모드에서 제외) ----
 d=json.load(open('A_v3.json')); N={x['name']:x for x in d['nodes']}
 s=N['CP2_SelectCandidates']['parameters']['jsCode']
 anchor="  if(!manual && !members.some(x=>(x.events||[]).some(e=>MUSIC_CORE.has(e)))) return null;\n"
@@ -594,7 +643,7 @@ json.dump(d,open('A_v3.json','w'),ensure_ascii=False)
 print('step4c ok')
 
 
-# ================= step5: apostrophe bug, EN credit, fan voice, headline-first, hooking titles, tidy =================
+# ================= step5: 영문 크레딧 한글→로마자 변환 + 팬 보이스 최종 조정 + 훅킹 타이틀 개선 =================
 d=json.load(open('A_v3.json')); N={x['name']:x for x in d['nodes']}; C=d['connections']
 
 # ---- 1) Code_FinalContent: entity-safe hashtag strip; hidden source link moved inside last paragraph ----

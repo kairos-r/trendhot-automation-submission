@@ -1,6 +1,33 @@
+#!/usr/bin/env python3
+"""
+build_workflow_b.py - Workflow B 빌드 스크립트 (SNS 배포 및 발행)
+
+[개요]
+n8n Workflow B의 JSON을 수정하는 빌드 스크립트.
+Telegram 승인 후 WordPress에 기사를 발행하고 6개 SNS 플랫폼에
+최적화된 콘텐츠를 자동 배포합니다.
+
+[주요 기능]
+1. ValidateSNS 노드 패치: 앨범명 검증 실패 시 해시태그만 제거 (전체 중단 방지)
+2. 카드뉴스 텍스트 길이 하한 완화 (짧은 뉴스에도 대응)
+3. Code_PollAndParse 별칭 처리 (워크플로우 재개 시 호환성)
+4. SNS별 콘텐츠 최적화:
+   - X(Twitter): 일본어, 280자 제한
+   - Instagram: 영어 카드뉴스 3-5장
+   - Threads: 영어 짧은 포스트
+   - Facebook: 영어 중간 길이
+   - Bluesky: 영어 300자 제한
+
+[입력] 기본 Workflow B JSON
+[출력] 패치 완료된 Workflow B JSON
+"""
 import json,copy,re,uuid
+
+# 입력/출력 파일 경로
 SRC='/home/claude/32_TrendHot_B_FINAL_20261028.json'
 OUT='/home/claude/39_TrendHot_B_B3g_resume.json'
+
+# 워크플로우 로드 및 노드/연결 맵 구성
 d=json.load(open(SRC))
 N={n['name']:n for n in d['nodes']}
 C=d['connections']

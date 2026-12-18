@@ -1,8 +1,26 @@
 #!/usr/bin/env python3
-"""Build workflow M (Telegram manual request: /지디, /GD ...) from the shipped A final (46).
+"""
+build_workflow_m.py - Workflow M 빌드 스크립트 (Telegram 수동 요청)
 
+[개요]
+Workflow A(자동 모드)를 기반으로 Telegram 수동 요청 워크플로우를 생성합니다.
+관리자가 Telegram에서 `/아티스트명` 명령을 보내면 해당 아티스트의
+최신 뉴스를 수동으로 처리합니다.
+
+[원칙]
+- Workflow A, B의 원본 JSON은 절대 수정하지 않음
+- 이 스크립트는 A를 읽어서 새 파일로 출력만 함
+
+[주요 수정사항]
+1. 스케줄 트리거 → Telegram 웹훅 트리거로 교체
+2. 자동 후보 선택 → 수동 아티스트 지정 로직 추가
+3. Telegram 인박스 테이블과 연동 (PostgreSQL)
+4. 명령 파싱: /지디, /GD 등 한글/영문 아티스트명 지원
+
+[사용법] python3 build_M.py <Workflow A JSON 경로> <출력 JSON 경로>
+
+Build workflow M (Telegram manual request: /지디, /GD ...) from the shipped A final (46).
 Principle 1: A (46) and B (43) are NEVER modified. This script only READS 46 and writes a new file.
-Usage: python3 build_M.py <path to 46_TrendHot_A_FINAL_AUTO_c.json> <output json>
 """
 import json, sys, uuid, copy
 
