@@ -1,6 +1,19 @@
 #!/usr/bin/env python3
-"""Builds docs/final/TRENDHOT_FINAL_AI_GUIDE.md from src/*.md + generated appendices.
-Usage: python3 build_guides.py <dir with 43_/46_/55_ json> [bundle_out_dir]
+"""
+build_guides.py - 운영 가이드 문서 자동 생성기
+
+[개요]
+워크플로우 JSON 파일들에서 노드 정보를 추출하여
+시스템 운영 가이드 문서(Markdown)를 자동으로 생성합니다.
+
+[주요 기능]
+1. 각 워크플로우의 노드 목록 및 연결 관계 추출
+2. 보안 검사: 토큰, API 키, 관리자 ID 등 민감 정보 자동 제거
+3. 최종 가이드 문서와 번들 디렉토리 생성
+
+[사용법] python3 build_guides.py <워크플로우 JSON 디렉토리> [번들 출력 디렉토리]
+
+Builds docs/final/TRENDHOT_FINAL_AI_GUIDE.md from src/*.md + generated appendices.
 All text that goes into the guide / bundle is sanitized (no tokens, no chat id).
 """
 import json, re, sys, os, collections, hashlib, glob
