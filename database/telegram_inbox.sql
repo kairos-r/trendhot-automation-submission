@@ -1,3 +1,22 @@
+-- ============================================================
+-- telegram_inbox.sql - Telegram 인박스 테이블 마이그레이션
+--
+-- [개요]
+-- Telegram 봇을 통해 수신된 수동 요청 메시지를 저장하는 테이블.
+-- Workflow M에서 /아티스트명 명령을 처리할 때 이 테이블을 참조합니다.
+--
+-- [주요 컬럼]
+-- - message_id: Telegram 메시지 고유 ID
+-- - chat_id: 발신자 채팅 ID
+-- - command: 파싱된 명령어 (예: /지디, /GD)
+-- - status: 처리 상태 (pending → processing → done)
+-- - created_at: 수신 시각
+--
+-- [안전장치]
+-- - lock_timeout: 5초 (다른 트랜잭션 대기 최대 시간)
+-- - statement_timeout: 30초 (단일 쿼리 실행 최대 시간)
+-- - 추가 전용(additive) 마이그레이션: 기존 데이터 삭제 없음
+-- ============================================================
 BEGIN;
 SET LOCAL lock_timeout = '5s';
 SET LOCAL statement_timeout = '30s';
